@@ -6,7 +6,7 @@ module dff(
 );
     
 initial begin
-    q <= 1'b0;
+    q <= 0;
 end
     
 always @(posedge clk, posedge rst) begin
