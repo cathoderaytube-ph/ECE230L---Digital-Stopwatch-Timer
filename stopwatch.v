@@ -18,7 +18,7 @@ module stopwatch(
     assign sum = state + {5'b00000, en};
 
     // Modulo-60 wrap: when running and currently at 59, the next state is 0
-    assign next_state = (en && (q == 6'd59)) ? 6'd0 : sum;
+    assign next_state = (en && (state == 6'd59)) ? 6'd0 : sum;
 
     // State register: 6 D flip-flops
     dff ff0 (.d(next_state[0]), .clk(clk), .rst(rst), .q(state[0]));
