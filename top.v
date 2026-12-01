@@ -42,26 +42,28 @@ wire [5:0] count = mode ? led[15:10] : led[8:3];   // 0 = stopwatch, 1 = timer
 /******* INITIALIZE STOPWATCH AND TIMER MODULE ***********/
 // Control signals
 wire mode   = sw[0];        // 0 = stopwatch, 1= timer
-wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (counter increments/decrements)
+//wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (counter increments/decrements)
 wire load   = sw[2];        // 1 = load value from load_value into timer counter, 0 = do nothing
 wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
+
+wire sw_en = sw[1] & ~sw[0];    // stopwatch runs in mode 0
+wire timer_en = sw[1] & sw[0];  // timer runs in mode 1
 
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
 stopwatch stopwatch_inst (
     .clk   (clk_1Hz),
     .rst   (btnC),
-    .en    (run),
+    .en    (sw_en),
     .state (led[8:3])
 );
-
 
 //Timer Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
 timer timer_inst (
     .clk        (clk_1Hz),
     .rst        (btnC),
-    .en         (sw[1]),
+    .en         (timer_en),
     .load       (sw[2]),
     .load_value (sw[15:10]),
     .state      (led[15:10])
