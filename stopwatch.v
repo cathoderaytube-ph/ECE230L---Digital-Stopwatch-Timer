@@ -15,7 +15,6 @@ module stopwatch(
     wire countrst;             // Wire for reset
 
     // Modulo-60 wrap: when running and currently at 59, the next state is 0
-    assign next_state = (en && (state == 6'd59)) ? 6'd0 : sum;
     assign countrst = rst | (next_state[0] & ~next_state[1] & next_state[2] & next_state[3] & next_state[4] & next_state[5]);
 
     // State register: 6 D flip-flops
